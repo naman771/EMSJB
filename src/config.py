@@ -1,4 +1,5 @@
 import math
+import os
 
 # ── Battery Parameters ──────────────────────────────────────
 BATTERY_POWER = 1000.0          # kW — max charge/discharge rate
@@ -21,3 +22,24 @@ HORIZON = 24                    # Planning horizon (hours)
 SCENARIOS = 5                   # Number of stochastic scenarios
 ALPHA = 0.95                    # CVaR confidence level
 LAMBDA = 0.3                    # Risk-aversion weight (0 = risk-neutral, 1 = pure CVaR)
+
+# ── Trading Parameters ──────────────────────────────────────
+MAX_ORDER_SIZE_KWH = BATTERY_POWER       # Maximum single order quantity (kWh)
+DAILY_LOSS_LIMIT_INR = 50000.0           # Stop trading if daily loss exceeds this
+MAX_POSITION_KWH = BATTERY_ENERGY        # Max net position (same as battery capacity)
+RTM_BLOCK_MINUTES = 15                   # RTM time block duration
+DAM_GATE_CLOSURE_HOURS = 1               # DAM scheduling lead time
+SIMULATION_SPEED_MULTIPLIER = 60         # Sim speed (60 = 1 real min per historical hour)
+AUTO_TRADE_ENABLED = False               # Default auto-trade off
+TRADING_MODE = os.getenv("TRADING_MODE", "SIMULATED")  # SIMULATED or LIVE
+
+# ── Authentication ──────────────────────────────────────────
+SECRET_KEY = os.getenv("SECRET_KEY", "emsjb-dev-secret-key-change-in-prod-2026")
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 480        # 8 hour sessions
+
+# ── Database ────────────────────────────────────────────────
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "sqlite:///./emsjb.db"  # Fallback to SQLite for local dev
+)
